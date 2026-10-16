@@ -1,0 +1,5 @@
+dist
+coverage
+package-lock.json
+public/icons.svg
+public/favicon.svg

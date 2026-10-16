@@ -1,0 +1,76 @@
+.readinessExplainButton {
+  padding: 0;
+  color: #1768e8;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.readinessExplainButton:focus-visible {
+  outline: 3px solid rgba(23, 104, 232, 0.25);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.readinessModal {
+  width: min(680px, 100%);
+}
+.readinessScale {
+  display: grid;
+  gap: 8px;
+}
+.readinessScaleRow {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  padding: 13px 15px;
+  border: 1px solid #e2e9f3;
+  border-radius: 11px;
+  background: #f9fbfe;
+}
+.readinessScaleRow > span {
+  color: #1768e8;
+  font-size: 12px;
+  font-weight: 750;
+}
+.readinessScaleRow strong {
+  font-size: 13px;
+}
+.readinessScaleRow p {
+  margin: 4px 0 0;
+  color: #667a94;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.readinessDomains {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: #eef5ff;
+}
+.readinessDomains strong {
+  font-size: 12px;
+}
+.readinessDomains p {
+  margin: 6px 0 0;
+  color: #526b88;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.readinessDisclaimer {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  color: #485f7b;
+  border-left: 3px solid #1768e8;
+  background: #f6f9fd;
+  font-size: 11px;
+  line-height: 1.55;
+}
+@media (max-width: 520px) {
+  .readinessScaleRow {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}

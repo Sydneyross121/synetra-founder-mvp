@@ -1,0 +1,227 @@
+.coachPageHeader {
+  max-width: 1420px;
+  margin: 18px auto 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.coachPageHeader h1 {
+  margin: 5px 0 8px;
+  color: #0a2348;
+  font-size: clamp(30px, 3.4vw, 46px);
+  letter-spacing: -0.035em;
+}
+.coachPageHeader p {
+  margin: 0;
+  color: #657991;
+}
+.coachReadiness {
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 18px;
+  background: white;
+  border: 1px solid #e0e8f3;
+  border-radius: 14px;
+}
+.coachReadiness > span {
+  color: #1768e8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.coachReadiness > strong {
+  color: #102f59;
+  font-size: 18px;
+}
+.coachReadiness small {
+  color: #74869c;
+  font-size: 10px;
+}
+.coachWorkspace {
+  max-width: 1420px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.65fr);
+  gap: 18px;
+}
+.coachConversation,
+.coachPrompts {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e0e8f3;
+  border-radius: 18px;
+  box-shadow: 0 14px 35px rgba(16, 52, 99, 0.07);
+}
+.coachConversation {
+  min-height: 520px;
+  padding: 28px;
+}
+.coachWelcome {
+  display: flex;
+  gap: 15px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e8edf5;
+}
+.coachAvatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #5b51df;
+  background: #f0efff;
+  border-radius: 14px;
+}
+.coachWelcome span,
+.coachResponse > span {
+  color: #665de1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.coachWelcome h2 {
+  margin: 4px 0 5px;
+  color: #102e56;
+  font-size: 22px;
+}
+.coachWelcome p {
+  margin: 0;
+  color: #657991;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.coachEmptyState {
+  min-height: 330px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: #7890aa;
+}
+.coachEmptyState p {
+  margin: 0;
+  font-size: 12px;
+}
+.coachExchange {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 24px;
+}
+.learnerMessage {
+  align-self: flex-end;
+  max-width: 75%;
+  padding: 12px 15px;
+  color: white;
+  background: #1768e8;
+  border-radius: 14px 14px 3px 14px;
+  font-size: 12px;
+}
+.coachResponse {
+  max-width: 85%;
+  padding: 17px 18px;
+  background: #f5f8fd;
+  border: 1px solid #e2e9f3;
+  border-radius: 3px 14px 14px;
+}
+.coachResponse h3 {
+  margin: 5px 0 8px;
+  color: #15365e;
+  font-size: 16px;
+}
+.coachResponse p {
+  margin: 0;
+  color: #526b87;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.coachSourceLabel {
+  margin-top: 13px;
+  padding-top: 10px;
+  color: #72849b;
+  border-top: 1px solid #dde5ef;
+  font-size: 9px;
+}
+.coachFollowUp {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  color: #5147ce;
+  background: #f1efff;
+  border: 1px solid #dedaff;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.followUpResponse {
+  margin-left: 24px;
+}
+.coachPrompts {
+  align-self: start;
+  padding: 24px;
+}
+.coachPrompts > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px;
+  color: #274563;
+  text-align: left;
+  background: #f8faff;
+  border: 1px solid #e2e9f3;
+  border-radius: 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.coachPrompts > button + button {
+  margin-top: 9px;
+}
+.coachPrompts > button:hover,
+.coachPrompts > button.active {
+  color: #1768e8;
+  background: #eef5ff;
+  border-color: #c6dcf8;
+}
+.coachDisclaimer {
+  margin: 18px 0 0;
+  padding: 13px;
+  color: #61758d;
+  background: #f6f8fb;
+  border-radius: 10px;
+  font-size: 10px;
+  line-height: 1.55;
+}
+@media (max-width: 1000px) {
+  .coachWorkspace {
+    grid-template-columns: 1fr;
+  }
+  .coachPrompts {
+    grid-row: 1;
+  }
+  .coachConversation {
+    min-height: 430px;
+  }
+}
+@media (max-width: 760px) {
+  .coachPageHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .coachReadiness {
+    min-width: 0;
+  }
+  .coachConversation {
+    padding: 20px;
+  }
+  .learnerMessage,
+  .coachResponse {
+    max-width: 92%;
+  }
+}

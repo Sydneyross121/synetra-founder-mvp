@@ -1,0 +1,346 @@
+.footAnklePage {
+  min-height: 100vh;
+
+  color: #0b2345;
+
+  background:
+    radial-gradient(
+      circle at 82% 8%,
+      rgba(49, 118, 246, 0.08),
+      transparent 28%
+    ),
+    linear-gradient(135deg, #f7faff 0%, #ffffff 52%, #f4f8ff 100%);
+}
+
+.footAnkleMain {
+  min-height: 100vh;
+
+  margin-left: 260px;
+
+  padding: 40px 44px 70px;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 25px;
+
+  padding: 0;
+
+  color: #56708f;
+  background: transparent;
+
+  border: 0;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.footAnkleHeader {
+  max-width: 1220px;
+
+  margin: 0 auto 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 30px;
+}
+
+.pageEyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #1768e8;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  letter-spacing: 0.08em;
+}
+
+.footAnkleHeader h1 {
+  margin: 0 0 8px;
+
+  color: #0a2348;
+
+  font-size: 42px;
+
+  letter-spacing: -0.04em;
+}
+
+.footAnkleHeader p {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: #697d96;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.uploadKnowledgeButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 17px;
+
+  color: white;
+  background: #1768e8;
+
+  border: 0;
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+.footAnkleStats {
+  max-width: 1220px;
+
+  margin: 0 auto 25px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 14px;
+}
+
+.footAnkleStats div {
+  display: flex;
+  flex-direction: column;
+
+  padding: 17px 19px;
+
+  background: white;
+
+  border: 1px solid #e1e8f2;
+  border-radius: 13px;
+
+  box-shadow: 0 8px 24px rgba(14, 47, 91, 0.04);
+}
+
+.footAnkleStats strong {
+  color: #1768e8;
+
+  font-size: 23px;
+}
+
+.footAnkleStats span {
+  margin-top: 3px;
+
+  color: #778aa1;
+
+  font-size: 10px;
+}
+
+.procedureSection {
+  max-width: 1220px;
+
+  margin: 0 auto;
+}
+
+.procedureSectionHeader h2 {
+  margin: 0 0 18px;
+
+  color: #17375f;
+
+  font-size: 22px;
+}
+
+.procedureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 17px;
+}
+
+.procedureCard {
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 21px;
+
+  text-align: left;
+  font: inherit;
+
+  color: inherit;
+  background: white;
+
+  border: 1px solid #e0e8f2;
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 28px rgba(14, 47, 91, 0.05);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.procedureCard:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 16px 36px rgba(14, 47, 91, 0.09);
+}
+
+.featuredProcedure {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(52, 129, 255, 0.1),
+      transparent 36%
+    ),
+    white;
+
+  border-color: #c9daf4;
+}
+
+.procedureTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.procedureIcon {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  color: #1768e8;
+
+  background: #edf4ff;
+
+  border-radius: 11px;
+}
+
+.activeProcedureBadge {
+  padding: 5px 8px;
+
+  color: #1768e8;
+  background: #edf4ff;
+
+  border-radius: 999px;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.procedureCard h3 {
+  margin: 20px 0 7px;
+
+  color: #17375f;
+
+  font-size: 18px;
+}
+
+.procedureCard p {
+  margin: 0;
+
+  color: #70829a;
+
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.procedureMeta {
+  margin-top: auto;
+  padding-top: 18px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #71849c;
+
+  font-size: 10px;
+}
+
+.procedureMeta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.procedureMeta strong {
+  color: #1768e8;
+}
+
+.procedureProgress {
+  height: 6px;
+
+  margin-top: 8px;
+
+  overflow: hidden;
+
+  background: #e8eef6;
+
+  border-radius: 999px;
+}
+
+.procedureProgress div {
+  height: 100%;
+
+  background: #1768e8;
+
+  border-radius: inherit;
+}
+
+.procedureFooter {
+  margin-top: 16px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #1768e8;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.procedureFooter.muted {
+  margin-top: auto;
+  padding-top: 20px;
+
+  color: #71849c;
+}
+
+@media (max-width: 1000px) {
+  .procedureGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footAnkleStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .footAnkleMain {
+    margin-left: 0;
+    padding: 28px 20px 50px;
+  }
+
+  .footAnkleHeader {
+    flex-direction: column;
+  }
+
+  .procedureGrid,
+  .footAnkleStats {
+    grid-template-columns: 1fr;
+  }
+}
