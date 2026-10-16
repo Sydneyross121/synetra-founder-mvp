@@ -30,7 +30,7 @@ export default function Library() {
     resources,
     loading: resourcesLoading,
     error: resourcesError,
-  } = useModuleResources()
+  } = useModuleResources(null)
   const demoResources = [
     {
       id: 'demo-surgical-technique',
@@ -49,8 +49,8 @@ export default function Library() {
         resource.review_status === 'pending_review'
           ? 'Pending Review'
           : 'Approved',
-      region: 'Foot & Ankle',
-      procedure: 'Compression FT Screw',
+      region: resource.module?.anatomical_region || 'Unknown region',
+      procedure: resource.module?.title || 'Unknown module',
     })),
     ...demoResources,
   ]

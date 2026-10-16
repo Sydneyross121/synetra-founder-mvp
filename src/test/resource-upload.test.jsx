@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import App from '../App'
 import ModuleResources from '../components/ModuleResources'
+import { createSafeModuleSlug } from '../data/resourceRepository'
 import {
   formatFileSize,
   sanitizeFilename,
@@ -41,6 +42,15 @@ describe('persistent resource layer', () => {
       'Compression-FT-Final.pdf',
     )
     expect(formatFileSize(2 * 1024 * 1024)).toBe('2.0 MB')
+  })
+
+  it('creates safe module slugs for founder-created module containers', () => {
+    expect(createSafeModuleSlug('  MIS Bunion & Lapidus  ')).toBe(
+      'mis-bunion-lapidus',
+    )
+    expect(createSafeModuleSlug('Compression FT™ Screw')).toBe(
+      'compression-ft-screw',
+    )
   })
 
   it('upgrades the existing Upload Knowledge workflow and waits for configuration', () => {

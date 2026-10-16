@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
-import { listModuleResources } from '../data/resourceRepository'
+import { compressionFtModuleId } from '../lib/supabaseClient'
+import {
+  listModuleResources,
+  listOrganizationResources,
+} from '../data/resourceRepository'
 
 export function announceResourcesChanged() {
   window.dispatchEvent(new Event('synetra:resources-changed'))
 }
 
-export function useModuleResources() {
+export function useModuleResources(moduleId = compressionFtModuleId) {
   const [resources, setResources] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -14,13 +18,17 @@ export function useModuleResources() {
     setLoading(true)
     setError('')
     try {
-      setResources(await listModuleResources())
+      setResources(
+        moduleId
+          ? await listModuleResources(moduleId)
+          : await listOrganizationResources(),
+      )
     } catch (resourceError) {
       setError(resourceError.message || 'Resources could not be loaded.')
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [moduleId])
 
   useEffect(() => {
     refresh()

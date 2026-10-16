@@ -712,6 +712,96 @@
   box-shadow: 0 0 0 3px rgba(23, 104, 232, 0.08);
 }
 
+.moduleSelectorGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.createModuleToggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  color: #1768e8;
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moduleHelperText {
+  grid-column: 1 / -1;
+  margin: -7px 0 0;
+  padding: 9px 11px;
+  color: #62778f;
+  background: #f6f9fd;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.createModulePanel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 17px;
+  background: #f7faff;
+  border: 1px solid #dce7f5;
+  border-radius: 12px;
+}
+
+.createModulePanel > div:first-child,
+.createModulePanel .uploadActions,
+.moduleCreationMessage {
+  grid-column: 1 / -1;
+}
+
+.createModulePanel h3 {
+  margin: 0 0 5px;
+  color: #14375f;
+  font-size: 16px;
+}
+
+.createModulePanel p {
+  margin: 0;
+  color: #687c94;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.createModulePanel label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #506781;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.createModulePanel input,
+.createModulePanel select {
+  width: 100%;
+  padding: 11px 12px;
+  color: #18375e;
+  background: white;
+  border: 1px solid #dae4f0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.moduleCreationMessage {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  color: #385c7e;
+  background: #edf5ff;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
 .uploadSourceNote {
   margin-top: 18px;
 
@@ -800,6 +890,10 @@
     }
 
     .uploadForm {
+      grid-template-columns: 1fr;
+    }
+
+    .createModulePanel {
       grid-template-columns: 1fr;
     }
   }

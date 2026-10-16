@@ -27,6 +27,80 @@ export async function listModuleResources(moduleId = compressionFtModuleId) {
   return data ?? []
 }
 
+export async function listOrganizationResources() {
+  if (!isSupabaseConfigured || !supabase) return []
+  const { data, error } = await supabase
+    .from('resources')
+    .select(
+      '*, module:learning_modules!inner(id, title, slug, anatomical_region)',
+    )
+    .eq('organization_id', synetraOrganizationId)
+    .eq('upload_status', 'available')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return data ?? []
+}
+
+export async function listLearningModules() {
+  if (!isSupabaseConfigured || !supabase) return []
+  const { data, error } = await supabase
+    .from('learning_modules')
+    .select('id, organization_id, title, slug, anatomical_region, status')
+    .eq('organization_id', synetraOrganizationId)
+    .eq('status', 'active')
+    .order('anatomical_region')
+    .order('title')
+  if (error) throw error
+  return data ?? []
+}
+
+export function createSafeModuleSlug(title) {
+  return title
+    .replace(/[™®©]/g, '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+}
+
+export async function createLearningModule({ title, anatomicalRegion }) {
+  const client = requireClient()
+  const cleanTitle = title.trim()
+  const baseSlug = createSafeModuleSlug(cleanTitle)
+  if (!cleanTitle) throw new Error('Enter a module name.')
+  if (!anatomicalRegion) throw new Error('Select an anatomical region.')
+  if (!baseSlug)
+    throw new Error('Enter a module name containing letters or numbers.')
+
+  const record = {
+    organization_id: synetraOrganizationId,
+    title: cleanTitle,
+    slug: baseSlug,
+    anatomical_region: anatomicalRegion,
+    status: 'active',
+  }
+  let result = await client
+    .from('learning_modules')
+    .insert(record)
+    .select('id, organization_id, title, slug, anatomical_region, status')
+    .single()
+
+  if (result.error?.code === '23505') {
+    result = await client
+      .from('learning_modules')
+      .insert({
+        ...record,
+        slug: `${baseSlug}-${crypto.randomUUID().slice(0, 6)}`,
+      })
+      .select('id, organization_id, title, slug, anatomical_region, status')
+      .single()
+  }
+  if (result.error) throw result.error
+  return result.data
+}
+
 export async function uploadModuleResource({
   file,
   title,
@@ -38,6 +112,7 @@ export async function uploadModuleResource({
   const { data: authData, error: authError } = await client.auth.getUser()
   if (authError || !authData.user)
     throw new Error('Sign in before uploading a resource.')
+  if (!moduleId) throw new Error('Select a module or procedure.')
 
   const resourceId = crypto.randomUUID()
   const safeFilename = sanitizeFilename(file.name)
