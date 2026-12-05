@@ -8,11 +8,15 @@ export default function AuthGate({ children }) {
     configured,
     session,
     loading,
+    role,
+    authorizationLoading,
+    authorizationError,
     passwordRecovery,
     signIn,
     requestPasswordReset,
     updatePassword,
     finishPasswordRecovery,
+    signOut,
   } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -23,7 +27,16 @@ export default function AuthGate({ children }) {
   const [showForgotPassword, setShowForgotPassword] = useState(false)
   const [resetSent, setResetSent] = useState(false)
 
-  if (!configured) return children
+  if (!configured) {
+    if (!import.meta.env.PROD) return children
+    return (
+      <AuthCard
+        eyebrow="CONFIGURATION REQUIRED"
+        title="Synetra is unavailable"
+        description="Authentication is not configured for this deployment. Contact the Synetra administrator."
+      />
+    )
+  }
   if (loading) return <div className="authLoading">Loading Synetra…</div>
 
   async function requestReset(event) {
@@ -97,6 +110,27 @@ export default function AuthGate({ children }) {
             {submitting ? 'Updating password…' : 'Update Password'}
           </button>
         </form>
+      </AuthCard>
+    )
+  }
+
+  if (session && authorizationLoading) {
+    return <div className="authLoading">Verifying organization access…</div>
+  }
+
+  if (session && (authorizationError || !role)) {
+    return (
+      <AuthCard
+        eyebrow="ACCESS RESTRICTED"
+        title="Organization access required"
+        description={
+          authorizationError ||
+          'This account is not authorized to access the Synetra organization.'
+        }
+      >
+        <button type="button" onClick={signOut}>
+          Sign Out
+        </button>
       </AuthCard>
     )
   }

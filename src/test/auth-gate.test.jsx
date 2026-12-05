@@ -13,11 +13,15 @@ const defaultAuth = {
   configured: true,
   session: null,
   loading: false,
+  role: null,
+  authorizationLoading: false,
+  authorizationError: '',
   passwordRecovery: false,
   signIn: vi.fn(),
   requestPasswordReset: vi.fn(),
   updatePassword: vi.fn(),
   finishPasswordRecovery: vi.fn(),
+  signOut: vi.fn(),
 }
 
 describe('AuthGate password recovery', () => {
@@ -69,5 +73,21 @@ describe('AuthGate password recovery', () => {
       expect(updatePassword).toHaveBeenCalledWith('new-password-123'),
     )
     expect(finishPasswordRecovery).toHaveBeenCalledOnce()
+  })
+
+  it('fails closed for a signed-in account without organization membership', () => {
+    useAuth.mockReturnValue({
+      ...defaultAuth,
+      session: { user: { id: 'unassigned-user' } },
+      authorizationError:
+        'This account is not assigned to the Synetra organization.',
+    })
+
+    render(<AuthGate>Private application</AuthGate>)
+
+    expect(
+      screen.getByRole('heading', { name: 'Organization access required' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Private application')).not.toBeInTheDocument()
   })
 })

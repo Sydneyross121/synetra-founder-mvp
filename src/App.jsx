@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { CompetencyProvider } from './context/CompetencyContext'
 import { AuthProvider } from './context/AuthContext'
 import AuthGate from './components/AuthGate'
+import RoleGate from './components/RoleGate'
 
 import Dashboard from './pages/Dashboard'
 import Library from './pages/Library'
@@ -34,7 +35,14 @@ function App() {
                 element={<CompressionFT />}
               />
 
-              <Route path="/educator" element={<EducatorDashboard />} />
+              <Route
+                path="/educator"
+                element={
+                  <RoleGate allowedRoles={['owner', 'admin', 'educator']}>
+                    <EducatorDashboard />
+                  </RoleGate>
+                }
+              />
 
               <Route path="/calendar" element={<Calendar />} />
 

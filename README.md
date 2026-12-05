@@ -61,6 +61,8 @@ The Founder MVP is explicitly **no PHI**. Persistent uploads accept only PDF, PN
 - `src/styles/` — existing page styles plus shared modal styling
 - `src/test/` — critical-route smoke tests
 
-See `docs/phase-2-supabase-plan.md` for the proposed database schema and integration sequence. It is a plan only; Supabase is not configured in Phase 1.
+See `docs/phase-2-supabase-plan.md` for the proposed database schema and integration sequence. The repository now includes the Milestone 1 Supabase migrations for authentication, private resources, organization isolation, and module-aware uploads; the broader learning schema in that document remains a proposal.
+
+See `docs/phase-0-security-and-rollback.md` for the current authorization boundary, backup procedure, and rollback runbook.
 
 See `docs/medical-education-dashboard.md` for the educator dashboard scope, readiness rules, development-data boundary, and backend integration requirements.

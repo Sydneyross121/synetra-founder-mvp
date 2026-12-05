@@ -18,6 +18,7 @@ coverage
 tmp/
 output/
 .vercel/
+.synetra-vite.pid
 
 # Editor directories and files
 .vscode/*
