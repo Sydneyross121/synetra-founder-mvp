@@ -8,12 +8,14 @@ import {
   MoveRight,
   Upload,
   FileText,
+  ExternalLink,
 } from 'lucide-react'
 
 import Sidebar from '../components/Sidebar'
 import ResourceUploadModal from '../components/ResourceUploadModal'
 import { anatomicalRegions } from '../data/demoData'
 import { useModuleResources } from '../hooks/useModuleResources'
+import { createResourceSignedUrl } from '../data/resourceRepository'
 import '../styles/Library.css'
 
 const regionIcons = {
@@ -26,6 +28,8 @@ const regionIcons = {
 export default function Library() {
   const navigate = useNavigate()
   const [uploadOpen, setUploadOpen] = useState(false)
+  const [openingId, setOpeningId] = useState(null)
+  const [openError, setOpenError] = useState('')
   const {
     resources,
     loading: resourcesLoading,
@@ -54,6 +58,26 @@ export default function Library() {
     })),
     ...demoResources,
   ]
+
+  async function openResource(resource) {
+    const previewWindow = window.open('', '_blank')
+    if (previewWindow) previewWindow.opener = null
+    setOpeningId(resource.id)
+    setOpenError('')
+    try {
+      const signedUrl = await createResourceSignedUrl(resource)
+      if (previewWindow) previewWindow.location.href = signedUrl
+      else window.location.assign(signedUrl)
+    } catch (resourceError) {
+      previewWindow?.close()
+      setOpenError(
+        resourceError.message || 'This private resource could not be opened.',
+      )
+    } finally {
+      setOpeningId(null)
+    }
+  }
+
   return (
     <div className="libraryPage">
       <Sidebar />
@@ -185,6 +209,11 @@ export default function Library() {
                 {resourcesError}
               </p>
             )}
+            {openError && (
+              <p className="libraryResourceState error" role="alert">
+                {openError}
+              </p>
+            )}
             {uploadedResources.map((resource) => (
               <div className="resourceCard" key={resource.id}>
                 <div className="resourceIcon">
@@ -199,9 +228,25 @@ export default function Library() {
                   </span>
                 </div>
 
-                <span className={`resourceType ${resource.demo ? 'demo' : ''}`}>
-                  {resource.type}
-                </span>
+                <div className="resourceActions">
+                  <span
+                    className={`resourceType ${resource.demo ? 'demo' : ''}`}
+                  >
+                    {resource.type}
+                  </span>
+                  {!resource.demo && (
+                    <button
+                      className="resourceOpenButton"
+                      type="button"
+                      onClick={() => openResource(resource)}
+                      disabled={openingId === resource.id}
+                      aria-label={`Open ${resource.name}`}
+                    >
+                      {openingId === resource.id ? 'Opening…' : 'Open'}
+                      <ExternalLink size={14} />
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
