@@ -75,12 +75,40 @@
   font-weight: 700;
   cursor: pointer;
 }
+.authCard form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.authTextButton {
+  display: block;
+  margin: 16px auto 0;
+  padding: 4px;
+  color: #1768e8;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.authTextButton:hover,
+.authTextButton:focus-visible {
+  text-decoration: underline;
+}
 .authError {
   padding: 10px 12px;
   color: #9d2f3c;
   background: #fff1f2;
   border-radius: 8px;
   font-size: 11px;
+}
+.authSuccess {
+  padding: 12px 14px;
+  color: #17603a;
+  background: #ecf9f1;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
 }
 .authLoading {
   min-height: 100vh;
